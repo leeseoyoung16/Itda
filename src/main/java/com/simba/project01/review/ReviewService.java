@@ -146,6 +146,11 @@ public class ReviewService
             review.getMission().increaseRewardCount();
         }
 
+        // 승인 전(PENDING) 리뷰는 작성 시 차감한 재고를 복구
+        if (review.getStatus() == ReviewStatus.PENDING) {
+            review.getMission().increaseRewardCount();
+        }
+
         // 이미지 파일 삭제
         if (review.getImgUrl() != null) {
             String fileName = Paths.get(review.getImgUrl()).getFileName().toString();
