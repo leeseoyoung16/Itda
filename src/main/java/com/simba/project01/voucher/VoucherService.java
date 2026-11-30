@@ -43,7 +43,7 @@ public class VoucherService
         return switch (filter.toLowerCase()) {
             case "issued" -> voucherRepository.findUsableByUser(userId, LocalDateTime.now(), VoucherStatus.ISSUED);
             case "used" -> voucherRepository.findByReviewUserIdAndVStatus(userId, VoucherStatus.USED);
-            case "expired" -> voucherRepository.findByReviewUserIdAndVStatus(userId, VoucherStatus.USED);
+            case "expired" -> voucherRepository.findByReviewUserIdAndVStatus(userId, VoucherStatus.EXPIRED);
             case "all" -> voucherRepository.findByReviewUserId(userId);
             default ->  throw new IllegalStateException("지원하지 않는 filter 입니다.");
         };
